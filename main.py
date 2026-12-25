@@ -7,14 +7,14 @@ Falls back to ./output/entry.txt only where /output cannot be created (local run
 import os
 
 ENTRY = (
-    'Two stars: 2026 promised a plot twist, then reran the same Tuesday for eleven months in steadily worse lighting.'
+    'Two stars: 2026 promised a plot twist, then reran the same Tuesday for eleven months under steadily worse lighting.'
 )
 
 
 def main():
     try:
         os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
+        path = os.path.join("/output", "entry.txt")
         with open(path, "w", encoding="utf-8") as f:
             f.write(ENTRY)
     except OSError:
